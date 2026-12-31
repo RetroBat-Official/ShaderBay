@@ -29,8 +29,13 @@ endif()
 set(GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
 configure_file(cmake/Product.h.in "${GENERATED_DIR}/Product.h" @ONLY)
 
-# Gives a target the name of the product, and a version resource.
+# Gives a target the name of the product, and a version resource. An icon can follow the description.
 function(set_product_output target extension file_type description)
+    set(RC_ICON "")
+    if(ARGC GREATER 4)
+        set(RC_ICON "1 ICON \"${CMAKE_CURRENT_SOURCE_DIR}/${ARGV4}\"")
+        set_property(SOURCE "${GENERATED_DIR}/${target}.rc" APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${ARGV4}")
+    endif()
     set(RC_FILE_NAME "${PRODUCT_NAME}${extension}")
     set(RC_FILE_TYPE "${file_type}")
     set(RC_FILE_DESCRIPTION "${description}")
@@ -109,7 +114,7 @@ target_include_directories(shader_cli PRIVATE "${GENERATED_DIR}")
 target_compile_definitions(shader_cli PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
 target_compile_options(shader_cli PRIVATE /utf-8 /W4)
 target_link_libraries(shader_cli PRIVATE shader_layer)
-set_product_output(shader_cli ".exe" VFT_APP "${PRODUCT_EXE_DESCRIPTION}")
+set_product_output(shader_cli ".exe" VFT_APP "${PRODUCT_EXE_DESCRIPTION}" resources/app.ico)
 # The DLL has the same base name, so the debug files would overwrite each other.
 set_target_properties(shader_cli PROPERTIES PDB_NAME "${PRODUCT_NAME}.cli")
 

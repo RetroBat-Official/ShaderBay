@@ -17,6 +17,7 @@ ShaderBay is a native Windows library that shows a game with a RetroArch shader,
 | `src/engine/` | Files that come from ShaderGlass. Its `README.md` lists their origin and changes |
 | `src/cli/` | Executable, a thin layer over the DLL |
 | `tests/` | Tests of the DLL, of the measures and of the settings file |
+| `resources/` | Icon of the executable, and its SVG sources |
 | `cmake/` | Product name and version, pinned dependency, generated files, example settings |
 
 ## Discuss before you change
