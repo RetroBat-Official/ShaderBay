@@ -1,0 +1,27 @@
+; Example settings of @PRODUCT_NAME@. To use them, copy this file as @PRODUCT_NAME@.ini, in the same folder.
+; Every line is optional. They replace the choices of the program that uses @PRODUCT_NAME@, such as
+; RetroBat, for every game, and are read when a game starts. Save the file in UTF-8.
+
+[Image]
+; Shape of the image, for example 4:3 or 16:9. Empty: chosen by the program.
+Aspect=
+; Screen pixels per emulated pixel, up to 64. 0: chosen by the program, that normally measures it.
+PixelSize=0
+; Space to keep around the image, inside the bezel or the screen, in screen pixels, up to 500.
+Margin=0
+
+[Measure]
+; Time between two checks of the image during the game, in ms, from 50 to 5000. A longer time
+; uses less of the computer, but changes of resolution are followed later.
+; 0: automatic, 200 when the video modes of the machine are known and 1000 otherwise.
+Interval=0
+
+[Cache]
+; 1: the compiled shaders can be kept, to start faster the next times. 0: never.
+Enabled=1
+; Folder of the compiled shaders. A relative path starts from this folder. Empty: chosen by the program.
+Folder=
+
+[Log]
+; 0: errors only, 1: warnings too, 2: information too, 3: every detail. Empty: chosen by the program.
+Level=

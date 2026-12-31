@@ -1,0 +1,16 @@
+*.dll
+*.exe
+*.exp
+*.ilk
+*.lib
+*.obj
+*.pdb
+*.suo
+*.user
+/.vs/
+/build/
+/out/
+
+# Local working files
+/.ai/
+/CLAUDE.md

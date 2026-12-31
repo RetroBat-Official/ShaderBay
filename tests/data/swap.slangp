@@ -1,0 +1,6 @@
+shaders = 2
+shader0 = copy.slang
+scale_type0 = source
+scale0 = 2.0
+alias0 = "First"
+shader1 = swap.slang
